@@ -1368,14 +1368,14 @@
 
         /* ========== VIN DECODE ========== */
         async function decodeVIN() {
-            const vin = document.getElementById('vin-input').value.trim();
+            const vin = document.getElementById('vin-input').value.trim().toUpperCase();
             if (vin.length !== 17) return alert('VIN must be 17 characters');
             const btn = document.getElementById('vin-btn');
             const st = document.getElementById('vin-status');
             btn.textContent = '⏳ Decoding...'; btn.disabled = true;
             st.style.display = 'block'; st.innerHTML = '<span style="color:var(--amber)">Contacting NHTSA database...</span>';
             try {
-                const r = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVin/${vin}?format=json`);
+                const r = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVin/${encodeURIComponent(vin)}?format=json`);
                 const d = await r.json();
                 const get = name => { const item = d.Results.find(r => r.Variable === name); return item && item.Value && item.Value.trim() !== '' && item.Value !== 'Not Applicable' ? item.Value.trim() : ''; };
                 const getAny = (...names) => { for (const n of names) { const v = get(n); if (v) return v; } return ''; };
