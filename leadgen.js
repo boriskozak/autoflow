@@ -734,7 +734,7 @@ function updateStats() {
     const total = prospects.length;
     const fleetCount = prospects.filter(p => p.category === 'fleet').length;
     const equipCount = prospects.filter(p => p.category === 'equipment').length;
-    const emailed = emailedIds.length;
+    const emailed = prospects.filter(p => emailedIds.includes(p.id)).length;
 
     animateCounter('statTotal', total);
     animateCounter('statFleet', fleetCount);
