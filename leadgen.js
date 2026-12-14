@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ─── Filter Logic ───
 function applyFilters() {
-    const search = document.getElementById('searchInput').value.toLowerCase();
+    const search = document.getElementById('searchInput').value.trim().toLowerCase();
     const category = document.getElementById('categoryFilter').value;
     const titleFilter = document.getElementById('titleFilter').value.toLowerCase();
     const status = document.getElementById('statusFilter').value;
