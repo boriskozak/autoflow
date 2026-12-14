@@ -1455,6 +1455,7 @@
 
         /* ========== VEHICLE DETAIL MODAL ========== */
         let currentVehicleId = null;
+        let modalReturnFocus = null;
         async function openVehicle(id) {
             currentVehicleId = id;
             const v = await loadVehicle(id); if (!v) return;
@@ -1463,8 +1464,18 @@
             document.querySelectorAll('.tab-btn').forEach((b, i) => { b.classList.toggle('active', i === 0); b.setAttribute('aria-selected', String(i === 0)); });
             document.querySelectorAll('.tab-content').forEach((c, i) => { c.classList.toggle('active', i === 0) });
             renderInfoTab(v); renderPartsTab(v); renderCostsTab(v); renderTransportTab(v); renderProfitTab(v);
+            modalReturnFocus = document.activeElement;
+            document.querySelector('.modal .close-btn').focus();
         }
-        function closeModal() { document.getElementById('vehicle-modal').classList.remove('open'); currentVehicleId = null; }
+        function closeModal() {
+            document.getElementById('vehicle-modal').classList.remove('open');
+            currentVehicleId = null;
+            if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+            modalReturnFocus = null;
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('vehicle-modal').classList.contains('open')) closeModal();
+        });
 
         function renderInfoTab(v) {
             document.getElementById('info-content').innerHTML = `
