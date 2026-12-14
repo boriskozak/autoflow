@@ -1255,26 +1255,26 @@
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <h2><span id="modal-title">Vehicle Details</span><button class="close-btn" onclick="closeModal()" aria-label="Close vehicle details">✕</button>
             </h2>
-            <div class="tabs" id="modal-tabs">
-                <button class="tab-btn active" data-tab="tab-info">Info</button>
-                <button class="tab-btn" data-tab="tab-parts">Parts</button>
-                <button class="tab-btn" data-tab="tab-costs">Costs</button>
-                <button class="tab-btn" data-tab="tab-transport">Transport</button>
-                <button class="tab-btn" data-tab="tab-profit">Profit</button>
+            <div class="tabs" id="modal-tabs" role="tablist" aria-label="Vehicle details">
+                <button class="tab-btn active" data-tab="tab-info" role="tab" id="btn-tab-info" aria-controls="tab-info" aria-selected="true">Info</button>
+                <button class="tab-btn" data-tab="tab-parts" role="tab" id="btn-tab-parts" aria-controls="tab-parts" aria-selected="false">Parts</button>
+                <button class="tab-btn" data-tab="tab-costs" role="tab" id="btn-tab-costs" aria-controls="tab-costs" aria-selected="false">Costs</button>
+                <button class="tab-btn" data-tab="tab-transport" role="tab" id="btn-tab-transport" aria-controls="tab-transport" aria-selected="false">Transport</button>
+                <button class="tab-btn" data-tab="tab-profit" role="tab" id="btn-tab-profit" aria-controls="tab-profit" aria-selected="false">Profit</button>
             </div>
-            <div class="tab-content active" id="tab-info">
+            <div class="tab-content active" id="tab-info" role="tabpanel" aria-labelledby="btn-tab-info">
                 <div id="info-content"></div>
             </div>
-            <div class="tab-content" id="tab-parts">
+            <div class="tab-content" id="tab-parts" role="tabpanel" aria-labelledby="btn-tab-parts">
                 <div id="parts-content"></div>
             </div>
-            <div class="tab-content" id="tab-costs">
+            <div class="tab-content" id="tab-costs" role="tabpanel" aria-labelledby="btn-tab-costs">
                 <div id="costs-content"></div>
             </div>
-            <div class="tab-content" id="tab-transport">
+            <div class="tab-content" id="tab-transport" role="tabpanel" aria-labelledby="btn-tab-transport">
                 <div id="transport-content"></div>
             </div>
-            <div class="tab-content" id="tab-profit">
+            <div class="tab-content" id="tab-profit" role="tabpanel" aria-labelledby="btn-tab-profit">
                 <div id="profit-content"></div>
             </div>
         </div>
@@ -1358,9 +1358,10 @@
         /* ========== MODAL TABS ========== */
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
                 document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                 btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
                 document.getElementById(btn.dataset.tab).classList.add('active');
             });
         });
@@ -1459,7 +1460,7 @@
             const v = await loadVehicle(id); if (!v) return;
             document.getElementById('modal-title').textContent = `${v.year} ${v.make} ${v.model}`;
             document.getElementById('vehicle-modal').classList.add('open');
-            document.querySelectorAll('.tab-btn').forEach((b, i) => { b.classList.toggle('active', i === 0) });
+            document.querySelectorAll('.tab-btn').forEach((b, i) => { b.classList.toggle('active', i === 0); b.setAttribute('aria-selected', String(i === 0)); });
             document.querySelectorAll('.tab-content').forEach((c, i) => { c.classList.toggle('active', i === 0) });
             renderInfoTab(v); renderPartsTab(v); renderCostsTab(v); renderTransportTab(v); renderProfitTab(v);
         }
