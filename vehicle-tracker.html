@@ -1062,7 +1062,8 @@
 </head>
 
 <body>
-    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="sidebar" onclick="toggleSidebar()">☰</button>
     <aside class="sidebar" id="sidebar">
         <div class="logo">AutoFlow<span> Pro</span></div>
         <nav id="nav">
@@ -1329,6 +1330,13 @@
             transportNotes: 'transport_notes'
         };
 
+        /* ========== SIDEBAR ========== */
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const isOpen = sidebar.classList.toggle('open');
+            document.getElementById('mobile-toggle').setAttribute('aria-expanded', String(isOpen));
+        }
+
         /* ========== NAV ========== */
         document.querySelectorAll('#nav button').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1342,6 +1350,7 @@
                 if (btn.dataset.section === 'transport') renderTransport();
                 if (btn.dataset.section === 'analytics') renderAnalytics();
                 document.querySelector('.sidebar').classList.remove('open');
+                document.getElementById('mobile-toggle').setAttribute('aria-expanded', 'false');
             });
         });
 
