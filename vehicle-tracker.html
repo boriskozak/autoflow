@@ -1067,7 +1067,7 @@
     <aside class="sidebar" id="sidebar">
         <div class="logo">AutoFlow<span> Pro</span></div>
         <nav id="nav">
-            <button class="active" data-section="dashboard"><span class="icon">📊</span>Dashboard</button>
+            <button class="active" data-section="dashboard" aria-current="page"><span class="icon">📊</span>Dashboard</button>
             <button data-section="intake"><span class="icon">🚗</span>Vehicle Intake</button>
             <button data-section="vehicles"><span class="icon">📋</span>All Vehicles</button>
             <button data-section="parts"><span class="icon">🔩</span>Parts Inventory</button>
@@ -1340,8 +1340,9 @@
         /* ========== NAV ========== */
         document.querySelectorAll('#nav button').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('#nav button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
                 btn.classList.add('active');
+                btn.setAttribute('aria-current', 'page');
                 document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
                 document.getElementById('sec-' + btn.dataset.section).classList.add('active');
                 if (btn.dataset.section === 'dashboard') renderDashboard();
